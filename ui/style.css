@@ -1,0 +1,501 @@
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  background-image: url('http://127.0.0.1:8080/assets/background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ═══════════════════════════════════════════
+   PAGES
+═══════════════════════════════════════════ */
+.page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.page.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE ACCUEIL
+═══════════════════════════════════════════ */
+.accueil-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+#logo {
+  width: 160px;
+  height: 160px;
+  filter: drop-shadow(0 0 20px rgba(226, 185, 111, 0.6));
+}
+
+#church-name {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #e2b96f;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+  letter-spacing: 4px;
+}
+
+.btn-entrer {
+  margin-top: 16px;
+  padding: 16px 60px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: #e2b96f;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(226, 185, 111, 0.4);
+}
+
+.btn-entrer:hover {
+  background: #f0d080;
+  transform: scale(1.05);
+}
+
+/* ═══════════════════════════════════════════
+   PAGE MENU
+═══════════════════════════════════════════ */
+.menu-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+#logo-menu {
+  width: 80px;
+  height: 80px;
+}
+
+.menu-content h2 {
+  color: #fff;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 320px;
+}
+
+.btn-menu {
+  padding: 18px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 2px solid rgba(226, 185, 111, 0.5);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+  letter-spacing: 1px;
+}
+
+.btn-menu:hover {
+  background: #e2b96f;
+  color: #1a1a2e;
+  border-color: #e2b96f;
+  transform: scale(1.03);
+}
+
+/* ═══════════════════════════════════════════
+   PAGES CONTENU (chansons, recherche, admin)
+═══════════════════════════════════════════ */
+.page-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 800px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  overflow: hidden;
+}
+
+.page-content.center {
+  justify-content: center;
+  align-items: center;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  color: #e2b96f;
+  font-size: 1.6rem;
+  flex: 1;
+}
+
+/* ═══════════════════════════════════════════
+   LISTE DES CHANSONS
+═══════════════════════════════════════════ */
+#liste-chansons,
+#liste-recherche,
+#liste-admin {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#liste-chansons li,
+#liste-recherche li {
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(226, 185, 111, 0.2);
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+  backdrop-filter: blur(6px);
+}
+
+#liste-chansons li:hover,
+#liste-recherche li:hover {
+  background: #e2b96f;
+  color: #1a1a2e;
+  font-weight: bold;
+}
+
+/* ═══════════════════════════════════════════
+   RECHERCHE
+═══════════════════════════════════════════ */
+#search-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border: 2px solid rgba(226, 185, 111, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  margin-bottom: 16px;
+  backdrop-filter: blur(6px);
+  outline: none;
+}
+
+#search-input::placeholder { color: #aaa; }
+#search-input:focus { border-color: #e2b96f; }
+
+/* ═══════════════════════════════════════════
+   ADMIN LOGIN
+═══════════════════════════════════════════ */
+.login-box {
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid rgba(226, 185, 111, 0.4);
+  border-radius: 16px;
+  padding: 40px;
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.login-box h2 {
+  color: #e2b96f;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.login-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════════
+   ADMIN TABLEAU DE BORD
+═══════════════════════════════════════════ */
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 10px 20px;
+  border: 2px solid rgba(226, 185, 111, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab.active, .tab:hover {
+  background: #e2b96f;
+  color: #1a1a2e;
+  font-weight: bold;
+}
+
+.tab-content {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.tab-content.active { display: flex; }
+
+/* ═══════════════════════════════════════════
+   INPUTS GLOBAUX
+═══════════════════════════════════════════ */
+input[type="text"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(226, 185, 111, 0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input:focus, textarea:focus { border-color: #e2b96f; }
+textarea { min-height: 200px; resize: vertical; }
+
+/* ═══════════════════════════════════════════
+   BOUTONS GLOBAUX
+═══════════════════════════════════════════ */
+.btn-retour {
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-retour:hover { background: rgba(255,255,255,0.2); }
+
+.btn-primary {
+  padding: 12px 24px;
+  background: #e2b96f;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover { background: #f0d080; }
+
+.btn-danger {
+  padding: 10px 18px;
+  background: rgba(220, 53, 69, 0.3);
+  border: 2px solid rgba(220, 53, 69, 0.5);
+  border-radius: 8px;
+  color: #ff6b6b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-danger:hover { background: rgba(220, 53, 69, 0.5); }
+
+/* ═══════════════════════════════════════════
+   LISTE ADMIN
+═══════════════════════════════════════════ */
+#liste-admin li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(226,185,111,0.2);
+  border-radius: 10px;
+  color: #fff;
+}
+
+#liste-admin li span { flex: 1; }
+
+#liste-admin li .actions {
+  display: flex;
+  gap: 8px;
+}
+
+#liste-admin li .actions button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.btn-edit { background: #e2b96f; color: #1a1a2e; }
+.btn-delete { background: #ff6b6b; color: #fff; }
+
+/* ═══════════════════════════════════════════
+   MODE PRÉSENTATION
+═══════════════════════════════════════════ */
+#presentation {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+}
+
+#presentation.hidden { display: none; }
+
+#presentation-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('http://127.0.0.1:8080/assets/background.jpeg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+}
+
+#presentation-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 60px;
+  max-width: 900px;
+}
+
+#presentation-titre {
+  font-size: 1.4rem;
+  color: #e2b96f;
+  margin-bottom: 40px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+#presentation-texte {
+  font-size: 2.8rem;
+  color: #fff;
+  line-height: 1.6;
+  white-space: pre-line;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+#presentation-controls {
+  position: absolute;
+  bottom: 30px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  z-index: 1;
+}
+
+#presentation-controls button {
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+#presentation-controls button:hover { background: rgba(255,255,255,0.2); }
+#presentation-counter { color: #aaa; font-size: 0.9rem; }
+
+/* ═══════════════════════════════════════════
+   MODAL MODIFIER
+═══════════════════════════════════════════ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: #1a1a2e;
+  border: 2px solid rgba(226,185,111,0.4);
+  border-radius: 16px;
+  padding: 32px;
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-content h3 { color: #e2b96f; }
+.modal-buttons { display: flex; gap: 12px; justify-content: flex-end; }
+
+/* ═══════════════════════════════════════════
+   UTILITAIRES
+═══════════════════════════════════════════ */
+.hidden { display: none !important; }
+.error { color: #ff6b6b; font-size: 0.9rem; }
+.success { color: #51cf66; font-size: 0.9rem; }
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(226,185,111,0.4); border-radius: 3px; }

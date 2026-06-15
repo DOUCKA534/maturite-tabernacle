@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maturité Tabernacle</title>
+  <link rel="stylesheet" href="http://127.0.0.1:8080/ui/style.css">
+</head>
+<body>
+
+  <!-- PAGE 1 : ACCUEIL -->
+  <div id="page-accueil" class="page active">
+    <div class="overlay"></div>
+    <div class="accueil-content">
+      <img src="http://127.0.0.1:8080/assets/logo_maturite_tabernacle.svg" alt="Logo" id="logo">
+      <h1 id="church-name">MATURITÉ TABERNACLE</h1>
+      <button class="btn-entrer" onclick="allerAuMenu()">Entrer</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 : MENU PRINCIPAL -->
+  <div id="page-menu" class="page">
+    <div class="overlay"></div>
+    <div class="menu-content">
+      <img src="http://127.0.0.1:8080/assets/logo_maturite_tabernacle.svg" alt="Logo" id="logo-menu">
+      <h2>Que voulez-vous faire ?</h2>
+      <div class="menu-buttons">
+        <button class="btn-menu" onclick="allerAuxChansons()">🎵 Chansons</button>
+        <button class="btn-menu" onclick="allerAlaRecherche()">🔍 Rechercher</button>
+        <button class="btn-menu" onclick="allerAAdmin()">🔐 Administrateur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 : LISTE DES CHANSONS -->
+  <div id="page-chansons" class="page">
+    <div class="overlay"></div>
+    <div class="page-content">
+      <div class="page-header">
+        <button class="btn-retour" onclick="allerAuMenu()">← Retour</button>
+        <h2>🎵 Chansons</h2>
+      </div>
+      <ul id="liste-chansons"></ul>
+    </div>
+  </div>
+
+  <!-- PAGE 4 : RECHERCHE -->
+  <div id="page-recherche" class="page">
+    <div class="overlay"></div>
+    <div class="page-content">
+      <div class="page-header">
+        <button class="btn-retour" onclick="allerAuMenu()">← Retour</button>
+        <h2>🔍 Rechercher</h2>
+      </div>
+      <input type="text" id="search-input" placeholder="Tapez le titre d'une chanson..." oninput="rechercherChanson()">
+      <ul id="liste-recherche"></ul>
+    </div>
+  </div>
+
+  <!-- PAGE 5 : ADMIN - CONNEXION -->
+  <div id="page-admin-login" class="page">
+    <div class="overlay"></div>
+    <div class="page-content center">
+      <div class="login-box">
+        <h2>🔐 Espace Administrateur</h2>
+        <input type="password" id="admin-password" placeholder="Mot de passe...">
+        <p id="login-error" class="error hidden">Mot de passe incorrect !</p>
+        <div class="login-buttons">
+          <button class="btn-retour" onclick="allerAuMenu()">← Retour</button>
+          <button class="btn-primary" onclick="seConnecter()">Connexion</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6 : ADMIN - TABLEAU DE BORD -->
+  <div id="page-admin" class="page">
+    <div class="overlay"></div>
+    <div class="page-content">
+      <div class="page-header">
+        <button class="btn-retour" onclick="allerAuMenu()">← Retour</button>
+        <h2>⚙️ Administration</h2>
+        <button class="btn-danger" onclick="seDeconnecter()">Déconnexion</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="tab active" onclick="afficherTab('tab-ajouter')">➕ Ajouter</button>
+        <button class="tab" onclick="afficherTab('tab-modifier')">✏️ Modifier / Supprimer</button>
+        <button class="tab" onclick="afficherTab('tab-password')">🔑 Mot de passe</button>
+      </div>
+      <div id="tab-ajouter" class="tab-content active">
+        <input type="text" id="new-titre" placeholder="Titre de la chanson">
+        <textarea id="new-couplets" placeholder="Écris les couplets ici&#10;&#10;Sépare chaque couplet par une ligne vide&#10;&#10;Exemple:&#10;Couplet 1 ligne 1&#10;Couplet 1 ligne 2&#10;&#10;Couplet 2 ligne 1"></textarea>
+        <button class="btn-primary" onclick="ajouterChanson()">➕ Ajouter la chanson</button>
+        <p id="add-success" class="success hidden">✅ Chanson ajoutée !</p>
+      </div>
+      <div id="tab-modifier" class="tab-content">
+        <ul id="liste-admin"></ul>
+      </div>
+      <div id="tab-password" class="tab-content">
+        <div class="password-form">
+          <input type="password" id="old-password" placeholder="Ancien mot de passe">
+          <input type="password" id="new-password" placeholder="Nouveau mot de passe">
+          <input type="password" id="confirm-password" placeholder="Confirmer le nouveau mot de passe">
+          <button class="btn-primary" onclick="changerMotDePasse()">🔑 Changer le mot de passe</button>
+          <p id="pwd-message" class="hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE PRÉSENTATION PLEIN ÉCRAN -->
+  <div id="presentation" class="hidden">
+    <div id="presentation-bg"></div>
+    <div id="presentation-content">
+      <h2 id="presentation-titre"></h2>
+      <p id="presentation-texte"></p>
+    </div>
+    <div id="presentation-controls">
+      <button onclick="coupletPrecedent()">◀</button>
+      <span id="presentation-counter"></span>
+      <button onclick="coupletSuivant()">▶</button>
+      <button onclick="quitterPresentation()">✕ Quitter</button>
+    </div>
+  </div>
+
+  <!-- Modal modifier chanson -->
+  <div id="modal-modifier" class="modal hidden">
+    <div class="modal-content">
+      <h3>✏️ Modifier la chanson</h3>
+      <input type="text" id="edit-titre" placeholder="Titre">
+      <textarea id="edit-couplets" placeholder="Couplets..."></textarea>
+      <div class="modal-buttons">
+        <button class="btn-retour" onclick="fermerModal()">Annuler</button>
+        <button class="btn-primary" onclick="sauvegarderModification()">💾 Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="http://127.0.0.1:8080/ui/app.js"></script>
+</body>
+</html>
